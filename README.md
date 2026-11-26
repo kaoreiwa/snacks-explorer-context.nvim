@@ -1,20 +1,20 @@
 # snacks-explorer-context.nvim
 
-Keep parent directories visible at the top of the Snacks Explorer as you scroll through a deep tree. The pinned lines use the Explorer's own formatter, including its icons and highlights.
+Snacks Explorer で深い階層をスクロールするとき、親ディレクトリを一覧の上部に固定表示します。固定表示には Explorer と同じアイコンとハイライトが使われます。
 
-## Installation with lazy.nvim
+## lazy.nvim での導入
 
-Add `lua/plugins/snacks-explorer-context.lua` to your Neovim config:
+Neovim の設定に `lua/plugins/snacks-explorer-context.lua` を追加します。
 
 ```lua
 return { "kaoreiwa/snacks-explorer-context.nvim" }
 ```
 
-lazy.nvim installs Snacks as a dependency and configures the context automatically. This repository is private, so Git needs credentials with access to it.
+lazy.nvim が依存プラグインの Snacks を導入し、親ディレクトリの固定表示を有効にします。このリポジトリは非公開なので、Git にはリポジトリを読み取れる認証情報が必要です。
 
-## Configuration
+## 設定
 
-Pass `opts` to customize the defaults:
+`opts` で初期値を変更できます。
 
 ```lua
 return {
@@ -23,12 +23,12 @@ return {
 }
 ```
 
-Without lazy.nvim, add both plugins to the runtimepath and call `require("snacks_explorer_context").setup(opts)` after `require("snacks").setup(...)`.
+lazy.nvim を使わない場合は、両方のプラグインを `runtimepath` に追加し、`require("snacks").setup(...)` の後に `require("snacks_explorer_context").setup(opts)` を呼び出します。
 
-| Option | Default | Behavior |
+| オプション | 初期値 | 挙動 |
 | --- | --- | --- |
-| `max_lines` | `6` | Maximum pinned rows. Set to `0` to disable. |
-| `cursor_overlap` | `"scroll"` | Scroll the list while keeping its selection. Use `"shrink"` to reduce the number of pinned rows instead. |
-| `highlight` | `"NormalFloat"` | Highlight group for the floating window. Set it to `"TreesitterContext"` if your theme defines that group. |
+| `max_lines` | `6` | 固定表示する最大行数。`0` で無効になります。 |
+| `cursor_overlap` | `"scroll"` | 固定表示がカーソル行に重なるときの動作。`"scroll"` は選択項目を保ったまま一覧をスクロールし、`"shrink"` は固定表示の行数を減らします。 |
+| `highlight` | `"NormalFloat"` | 固定表示のフローティングウィンドウに使うハイライトグループ。テーマで定義されていれば `"TreesitterContext"` も指定できます。 |
 
-The plugin uses Snacks' internal list rendering methods and skips reversed lists. Verified with Neovim 0.12.5 and Snacks commit `882c996cf28183f4d63640de0b4c02ec886d01f2`.
+このプラグインは Snacks の内部描画処理を使います。逆順のリストでは親ディレクトリを固定表示しません。Neovim 0.12.5 と Snacks のコミット `882c996cf28183f4d63640de0b4c02ec886d01f2` で動作確認済みです。
