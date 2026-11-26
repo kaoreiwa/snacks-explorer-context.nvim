@@ -2,35 +2,28 @@
 
 Keep parent directories visible at the top of the Snacks Explorer as you scroll through a deep tree. The pinned lines use the Explorer's own formatter, including its icons and highlights.
 
-## Local installation
+## Installation with lazy.nvim
 
-Add this to your lazy.nvim specs. Set `dir` to the path of this repository.
+Add `lua/plugins/snacks-explorer-context.lua` to your Neovim config:
+
+```lua
+return { "kaoreiwa/snacks-explorer-context.nvim" }
+```
+
+lazy.nvim installs Snacks as a dependency and configures the context automatically. This repository is private, so Git needs credentials with access to it.
+
+## Configuration
+
+Pass `opts` to customize the defaults:
 
 ```lua
 return {
-  {
-    "folke/snacks.nvim",
-    dependencies = {
-      { dir = vim.fn.expand("~/snacks-explorer-context.nvim") },
-    },
-    opts = function(_, opts)
-      opts.explorer = opts.explorer or { enabled = true }
-      opts.picker = opts.picker or {}
-      opts.picker.sources = opts.picker.sources or {}
-      local sources = opts.picker.sources
-      sources.explorer = sources.explorer or {}
-
-      require("snacks_explorer_context").configure(sources.explorer, {
-        max_lines = 6,
-        cursor_overlap = "scroll",
-        highlight = "NormalFloat",
-      })
-    end,
-  },
+  "kaoreiwa/snacks-explorer-context.nvim",
+  opts = { highlight = "TreesitterContext" },
 }
 ```
 
-For a configuration without lazy.nvim, put both plugins on the runtimepath and call `configure(opts.picker.sources.explorer, options)` before passing `opts` to `require("snacks").setup(opts)`.
+Without lazy.nvim, add both plugins to the runtimepath and call `require("snacks_explorer_context").setup(opts)` after `require("snacks").setup(...)`.
 
 | Option | Default | Behavior |
 | --- | --- | --- |

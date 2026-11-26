@@ -153,4 +153,12 @@ function M.configure(explorer, opts)
   end
 end
 
+---@param opts? snacks_explorer_context.Config
+function M.setup(opts)
+  local picker = require("snacks").config.picker
+  picker.sources = picker.sources or {}
+  picker.sources.explorer = picker.sources.explorer or {}
+  M.configure(picker.sources.explorer, opts)
+end
+
 return M
